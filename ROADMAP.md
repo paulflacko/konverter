@@ -36,10 +36,16 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [x] Seitenzahlen (3 Formate, Position, Deckblatt) und Wasserzeichen
 - [ ] Später: Seiten sortieren per Drag & Drop mit Vorschau, PDF komprimieren, durchsuchbares PDF aus OCR
 
-## v0.4 – Tabellen & Daten
-- [ ] XLSX ↔ CSV ↔ JSON (SheetJS)
+## v0.4 – Datenschutz & Tabellen (Issue #7) ✅
+- [x] Metadaten anzeigen & entfernen (Fotos: GPS, Kamera, Aufnahmezeit … · PDF: Autor, Software, XMP)
+- [x] Bereiche schwärzen, verpixeln oder weichzeichnen (Maus/Finger)
+- [x] Text anonymisieren (E-Mail, Telefon, IBAN/Karte mit Prüfsumme, IP, Kennzeichen, Datum, Links)
+- [x] CSV ↔ Excel (.xlsx) ↔ JSON (papaparse, read/write-excel-file statt SheetJS – MIT, aktuell auf npm)
+- [x] CSV-Trennzeichen (; , Tab) und Zeichensatz (UTF-8 mit/ohne BOM, Windows-1252) umwandeln
+
+## v0.4.x – Daten (später)
 - [ ] JSON ↔ YAML ↔ XML ↔ TOML
-- [ ] CSV-Trennzeichen/Zeichensatz umwandeln
+- [ ] PDF schwärzen (Bereiche auf PDF-Seiten, als Bild neu gerendert)
 
 ## v0.5 – Audio & Video (ffmpeg.wasm)
 - [ ] coi-serviceworker für Multithreading auf GitHub Pages

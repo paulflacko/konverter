@@ -22,6 +22,8 @@ export interface OutFile {
   name: string;
   type: string;
   data: Blob | Uint8Array;
+  /** Hinweis, der unter dem Dateinamen angezeigt wird (z. B. entfernte Metadaten) */
+  note?: string;
 }
 
 export type RunFn = (files: InFile[], opts: Opts, progress: (done: number, total: number) => void) => Promise<OutFile[]>;
@@ -40,6 +42,8 @@ export interface ToolMeta {
   options: OptionDef[];
   /** lädt die Verarbeitung erst bei Bedarf */
   load: () => Promise<RunFn>;
+  /** Eigene Oberfläche statt Datei → Einstellungen → Umwandeln (z. B. Schwärzen) */
+  custom?: () => Promise<(root: HTMLElement) => void>;
 }
 
 export class ToolError extends Error {}

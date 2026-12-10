@@ -85,6 +85,7 @@ export function draw(src: Drawable, o: DrawOptions = {}): HTMLCanvasElement {
   const dw = turned ? h : w;
   const dh = turned ? w : h;
   ctx.drawImage(src, crop.x, crop.y, crop.w, crop.h, -dw / 2, -dh / 2, dw, dh);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   return canvas;
 }
 
