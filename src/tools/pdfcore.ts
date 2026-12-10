@@ -99,3 +99,81 @@ export async function imagesToPdf(images: PdfImage[], pageSize: 'image' | 'a4' |
 export async function pageCount(bytes: Uint8Array): Promise<number> {
   return (await PDFDocument.load(bytes)).getPageCount();
 }
+
+// =====================================================================
+// v0.3: Teilen, Seitenzahlen, Wasserzeichen
+// =====================================================================
+
+/** "1-3; 4-6; 7-" → Gruppen von Seitenindizes. Leer = jede Seite einzeln. */
+export function parseGroups(spec: string, pageCount: number): number[][] {
+  if (!spec.trim()) return Array.from({ length: pageCount }, (_, i) => [i]);
+  return spec
+    .split(/[;|]/)
+    .map((g) => g.trim())
+    .filter(Boolean)
+    .map((g) => parsePageRanges(g, pageCount));
+}
+
+/** Teilt ein PDF in mehrere Dateien. */
+export async function splitPdf(bytes: Uint8Array, name: string, spec: string): Promise<Uint8Array[]> {
+  const doc = await load(bytes, name);
+  const groups = parseGroups(spec, doc.getPageCount());
+  const out: Uint8Array[] = [];
+  for (const g of groups) {
+    const part = await PDFDocument.create();
+    (await part.copyPages(doc, g)).forEach((p) => part.addPage(p));
+    out.push(await part.save());
+  }
+  return out;
+}
+
+export interface StampOptions {
+  numbers?: { position: 'bottom-center' | 'bottom-right' | 'top-right'; format: 'n' | 'n/N' | 'Seite n von N'; start?: number; skipFirst?: boolean };
+  watermark?: { text: string; opacity?: number };
+}
+
+export function pageLabel(fmt: NonNullable<StampOptions['numbers']>['format'], n: number, total: number): string {
+  if (fmt === 'n/N') return `${n} / ${total}`;
+  if (fmt === 'Seite n von N') return `Seite ${n} von ${total}`;
+  return String(n);
+}
+
+/** Seitenzahlen und/oder diagonales Wasserzeichen aufdrucken. */
+export async function stampPdf(bytes: Uint8Array, name: string, o: StampOptions): Promise<Uint8Array> {
+  const { StandardFonts, rgb, degrees: deg } = await import('pdf-lib');
+  const doc = await load(bytes, name);
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const pages = doc.getPages();
+  const first = o.numbers?.skipFirst ? 1 : 0;
+  const total = pages.length - first;
+  pages.forEach((page, i) => {
+    const { width, height } = page.getSize();
+    if (o.watermark?.text) {
+      const size = Math.min(width, height) / Math.max(6, o.watermark.text.length * 0.55);
+      const tw = bold.widthOfTextAtSize(o.watermark.text, size);
+      const angle = Math.atan2(height, width);
+      page.drawText(o.watermark.text, {
+        x: width / 2 - (Math.cos(angle) * tw) / 2,
+        y: height / 2 - (Math.sin(angle) * tw) / 2,
+        size,
+        font: bold,
+        color: rgb(0.6, 0.6, 0.6),
+        opacity: o.watermark.opacity ?? 0.25,
+        rotate: deg((angle * 180) / Math.PI),
+      });
+    }
+    if (o.numbers && i >= first) {
+      const n = i - first + (o.numbers.start ?? 1);
+      const text = pageLabel(o.numbers.format, n, total + (o.numbers.start ?? 1) - 1);
+      const size = 10;
+      const tw = font.widthOfTextAtSize(text, size);
+      const margin = 28;
+      const pos = o.numbers.position;
+      const x = pos === 'bottom-center' ? (width - tw) / 2 : width - margin - tw;
+      const y = pos === 'top-right' ? height - margin : margin - size / 2;
+      page.drawText(text, { x, y, size, font, color: rgb(0.25, 0.25, 0.25) });
+    }
+  });
+  return doc.save();
+}

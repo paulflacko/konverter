@@ -8,11 +8,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       workbox: {
         // Große WASM-Bibliotheken nicht vorab laden, sondern beim ersten Gebrauch cachen
-        globIgnores: ['**/*.wasm'],
+        globIgnores: ['**/*.wasm', 'ocr/**'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.endsWith('.wasm'),
+            urlPattern: ({ url }) => url.pathname.endsWith('.wasm') || url.pathname.includes('/ocr/'),
             handler: 'CacheFirst',
             options: { cacheName: 'wasm', expiration: { maxEntries: 10 } },
           },

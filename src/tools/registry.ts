@@ -3,6 +3,7 @@ import { imageFormats } from './imagecore';
 
 export const CAT_IMG = 'Bilder';
 export const CAT_PDF = 'PDF';
+export const CAT_TEXT = 'Text & Texterkennung';
 
 const IMG_ACCEPT = 'image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.tif,.tiff,.psd,.jxl,.svg,.ico,.tga';
 
@@ -177,6 +178,142 @@ export const tools: ToolMeta[] = [
       },
     ],
     load: () => import('./run-pdf').then((m) => m.runPages),
+  },
+  {
+    id: 'pdf-zu-bild',
+    label: 'PDF → Bilder',
+    category: CAT_PDF,
+    description: 'Jede PDF-Seite als PNG oder JPG speichern – z. B. für Präsentationen, Messenger oder Webseiten.',
+    accept: 'application/pdf,.pdf',
+    multiple: true,
+    options: [
+      {
+        key: 'format',
+        label: 'Bildformat',
+        type: 'select',
+        default: 'png',
+        options: [
+          { value: 'png', label: 'PNG (scharf, größer)' },
+          { value: 'jpeg', label: 'JPG (kleiner)' },
+        ],
+      },
+      {
+        key: 'dpi',
+        label: 'Auflösung',
+        type: 'select',
+        default: '150',
+        options: [
+          { value: '72', label: '72 dpi (Bildschirm)' },
+          { value: '150', label: '150 dpi (gut lesbar)' },
+          { value: '300', label: '300 dpi (Druck)' },
+        ],
+      },
+      { key: 'pages', label: 'Seiten', type: 'text', default: '', placeholder: 'z. B. 1-3, 5 (leer = alle)' },
+    ],
+    load: () => import('./run-pdf2').then((m) => m.runPdfToImages),
+  },
+  {
+    id: 'pdf-teilen',
+    label: 'PDF teilen',
+    category: CAT_PDF,
+    description: 'Ein PDF in einzelne Seiten oder in Abschnitte zerlegen (z. B. „1-3; 4-6; 7-“).',
+    accept: 'application/pdf,.pdf',
+    multiple: true,
+    options: [{ key: 'groups', label: 'Abschnitte', type: 'text', default: '', placeholder: 'leer = jede Seite einzeln', hint: 'Abschnitte mit Semikolon trennen, z. B. 1-3; 4-6; 7-' }],
+    load: () => import('./run-pdf2').then((m) => m.runSplit),
+  },
+  {
+    id: 'pdf-stempeln',
+    label: 'Seitenzahlen & Wasserzeichen',
+    category: CAT_PDF,
+    description: 'Seitenzahlen einfügen (z. B. „Seite 3 von 12“) und/oder ein diagonales Wasserzeichen wie „ENTWURF“ oder „KOPIE“.',
+    accept: 'application/pdf,.pdf',
+    multiple: true,
+    options: [
+      {
+        key: 'numbers',
+        label: 'Seitenzahlen',
+        type: 'select',
+        default: 'Seite n von N',
+        options: [
+          { value: 'none', label: 'keine' },
+          { value: 'n', label: '3' },
+          { value: 'n/N', label: '3 / 12' },
+          { value: 'Seite n von N', label: 'Seite 3 von 12' },
+        ],
+      },
+      {
+        key: 'position',
+        label: 'Position',
+        type: 'select',
+        default: 'bottom-center',
+        options: [
+          { value: 'bottom-center', label: 'unten mittig' },
+          { value: 'bottom-right', label: 'unten rechts' },
+          { value: 'top-right', label: 'oben rechts' },
+        ],
+        showIf: (o) => o.numbers !== 'none',
+      },
+      { key: 'start', label: 'Beginnen mit', type: 'number', default: '1', min: 0, showIf: (o) => o.numbers !== 'none' },
+      {
+        key: 'skipFirst',
+        label: 'Deckblatt',
+        type: 'select',
+        default: 'no',
+        options: [
+          { value: 'no', label: 'erste Seite mitzählen' },
+          { value: 'yes', label: 'erste Seite ohne Nummer (Deckblatt)' },
+        ],
+        showIf: (o) => o.numbers !== 'none',
+      },
+      { key: 'watermark', label: 'Wasserzeichen (optional)', type: 'text', default: '', placeholder: 'z. B. ENTWURF' },
+      { key: 'opacity', label: 'Deckkraft Wasserzeichen', type: 'range', default: '0.25', min: 0.05, max: 0.8, step: 0.05, showIf: (o) => Boolean(o.watermark?.trim()) },
+    ],
+    load: () => import('./run-pdf2').then((m) => m.runStamp),
+  },
+  {
+    id: 'pdf-zu-text',
+    label: 'PDF → Text',
+    category: CAT_TEXT,
+    description: 'Den Text aus PDFs als .txt-Datei herausziehen – schnell, für PDFs mit echtem Text (nicht für Scans).',
+    accept: 'application/pdf,.pdf',
+    multiple: true,
+    options: [
+      {
+        key: 'markers',
+        label: 'Seitenmarkierungen',
+        type: 'select',
+        default: 'yes',
+        options: [
+          { value: 'yes', label: '„--- Seite 3 ---“ einfügen' },
+          { value: 'no', label: 'nur Text' },
+        ],
+      },
+    ],
+    load: () => import('./run-pdf2').then((m) => m.runPdfToText),
+  },
+  {
+    id: 'ocr',
+    label: 'Texterkennung (OCR)',
+    category: CAT_TEXT,
+    description: 'Text aus Fotos, Screenshots und gescannten PDFs erkennen – z. B. Typenschilder, Rechnungen, Briefe. Ergebnis als .txt.',
+    accept: 'image/*,.pdf,application/pdf,.heic,.heif,.tif,.tiff',
+    multiple: true,
+    options: [
+      {
+        key: 'lang',
+        label: 'Sprache',
+        type: 'select',
+        default: 'deu',
+        options: [
+          { value: 'deu', label: 'Deutsch' },
+          { value: 'eng', label: 'Englisch' },
+          { value: 'deu+eng', label: 'Deutsch + Englisch' },
+        ],
+        hint: 'Beim ersten Mal werden ca. 5–8 MB Erkennungsdaten geladen, danach geht es offline.',
+      },
+    ],
+    load: () => import('./run-pdf2').then((m) => m.runOcr),
   },
 ];
 
