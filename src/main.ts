@@ -55,7 +55,7 @@ function renderHome() {
     h(
       'p',
       { class: 'hint center' },
-      'Demnächst: PDF → Bild, OCR, Tabellen & Daten, Audio, Video, Office-Dokumente, Archive. ',
+      'Demnächst: Tabellen & Daten (Excel, CSV, JSON), Audio, Video, Office-Dokumente, Archive. ',
       h('a', { href: 'https://github.com/paulflacko/konverter/blob/main/ROADMAP.md' }, 'Zur Roadmap'),
     ),
   );

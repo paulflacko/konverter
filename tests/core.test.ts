@@ -84,3 +84,37 @@ describe('Bild-Hilfen', () => {
     expect(formatBytes(1536)).toBe('1,5 KB');
   });
 });
+
+describe('PDF v0.3', () => {
+  it('Gruppen zum Teilen', async () => {
+    const { parseGroups } = await import('../src/tools/pdfcore');
+    expect(parseGroups('', 3)).toEqual([[0], [1], [2]]);
+    expect(parseGroups('1-2; 3-', 5)).toEqual([[0, 1], [2, 3, 4]]);
+  });
+  it('teilt ein PDF', async () => {
+    const { splitPdf } = await import('../src/tools/pdfcore');
+    const parts = await splitPdf(await makePdf(5), 'x.pdf', '1-2; 4-');
+    expect(parts.length).toBe(2);
+    expect(await widths(parts[0])).toEqual([100, 101]);
+    expect(await widths(parts[1])).toEqual([103, 104]);
+    expect((await splitPdf(await makePdf(3), 'x.pdf', '')).length).toBe(3);
+  });
+  it('Seitenzahlen-Text', async () => {
+    const { pageLabel } = await import('../src/tools/pdfcore');
+    expect(pageLabel('Seite n von N', 3, 12)).toBe('Seite 3 von 12');
+    expect(pageLabel('n/N', 3, 12)).toBe('3 / 12');
+  });
+  it('stempelt Seitenzahlen und Wasserzeichen lesbar ins PDF', async () => {
+    const { stampPdf } = await import('../src/tools/pdfcore');
+    const doc = await PDFDocument.create();
+    for (let i = 0; i < 3; i++) doc.addPage([595, 842]);
+    const out = await stampPdf(await doc.save(), 'x.pdf', { numbers: { position: 'bottom-center', format: 'Seite n von N', skipFirst: true }, watermark: { text: 'ENTWURF' } });
+    // Text mit pdf.js wieder auslesen
+    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+    const pdf = await pdfjs.getDocument({ data: out.slice() }).promise;
+    const text = async (n: number) => ((await (await pdf.getPage(n)).getTextContent()).items as { str: string }[]).map((i) => i.str).join(' ');
+    expect(await text(1)).toBe('ENTWURF');
+    expect(await text(2)).toContain('Seite 1 von 2');
+    expect(await text(3)).toContain('Seite 2 von 2');
+  });
+});

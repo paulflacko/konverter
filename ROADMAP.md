@@ -28,14 +28,13 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [x] Stapelverarbeitung mit gemeinsamen Einstellungen
 - [x] Favicon-Generator (favicon.ico mit 16/32/48 px, PNGs, Apple-Touch-Icon, App-Icons, HTML-Schnipsel)
 
-## v0.3 – PDF komplett
-- [ ] PDF → Bilder (pdf.js)
-- [ ] PDF → Text
-- [ ] OCR für gescannte PDFs und Bilder (tesseract.js, Deutsch/Englisch)
-- [ ] PDF teilen (nach Seitenbereichen)
-- [ ] Seiten sortieren per Drag & Drop mit Vorschau
-- [ ] PDF komprimieren (Bilder neu kodieren)
-- [ ] Wasserzeichen, Seitenzahlen
+## v0.3 – PDF komplett (Issue #5) ✅
+- [x] PDF → Bilder (PNG/JPG, 72/150/300 dpi, Seitenauswahl) mit pdf.js
+- [x] PDF → Text (mit Hinweis, wenn es ein Scan ist)
+- [x] OCR für Bilder und gescannte PDFs (tesseract.js, Deutsch/Englisch) – Worker, Kern und Sprachdaten lokal ausgeliefert
+- [x] PDF teilen (jede Seite einzeln oder nach Abschnitten)
+- [x] Seitenzahlen (3 Formate, Position, Deckblatt) und Wasserzeichen
+- [ ] Später: Seiten sortieren per Drag & Drop mit Vorschau, PDF komprimieren, durchsuchbares PDF aus OCR
 
 ## v0.4 – Tabellen & Daten
 - [ ] XLSX ↔ CSV ↔ JSON (SheetJS)

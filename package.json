@@ -1,12 +1,14 @@
 {
   "name": "konverter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Dateien im Browser umwandeln",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "predev": "node scripts/copy-ocr.mjs",
+    "prebuild": "node scripts/copy-ocr.mjs"
   },
   "repository": {
     "type": "git",
@@ -19,8 +21,12 @@
   "homepage": "https://github.com/paulflacko/konverter#readme",
   "dependencies": {
     "@imagemagick/magick-wasm": "^0.0.47",
+    "@tesseract.js-data/deu": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
     "fflate": "^0.8.4",
-    "pdf-lib": "^1.17.1"
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
