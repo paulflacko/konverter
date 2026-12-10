@@ -19,12 +19,14 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [x] Unit-Tests für die Kernfunktionen
 - [x] Dark Mode, Handy-taugliches Layout
 
-## v0.2 – Bilder komplett
-- [ ] Weitere Formate über magick-wasm: AVIF, GIF, BMP, TIFF, ICO, HEIC (iPhone)
-- [ ] SVG → PNG
-- [ ] Zuschneiden, drehen, spiegeln
-- [ ] Stapelverarbeitung mit gemeinsamen Einstellungen
-- [ ] Favicon-Generator (alle Größen + ICO)
+## v0.2 – Bilder komplett (Issue #3) ✅
+- [x] ImageMagick als WebAssembly, wird erst bei Bedarf geladen (nicht im Offline-Vorabcache, danach gecacht)
+- [x] Lesen: zusätzlich HEIC/HEIF (iPhone), TIFF, PSD, JPEG XL, SVG, ICO, TGA
+- [x] Schreiben: zusätzlich AVIF, JPEG XL, GIF, BMP, TIFF, ICO
+- [x] SVG → PNG/JPG/… in wählbarer Auflösung
+- [x] Neues Werkzeug „Drehen, spiegeln, zuschneiden“ (Seitenverhältnisse 1:1, 4:3, 3:2, 16:9, Hochformate, A4)
+- [x] Stapelverarbeitung mit gemeinsamen Einstellungen
+- [x] Favicon-Generator (favicon.ico mit 16/32/48 px, PNGs, Apple-Touch-Icon, App-Icons, HTML-Schnipsel)
 
 ## v0.3 – PDF komplett
 - [ ] PDF → Bilder (pdf.js)

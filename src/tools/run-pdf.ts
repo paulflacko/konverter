@@ -1,7 +1,7 @@
 import { ToolError, withExt, type RunFn } from './types';
 import { editPages, imagesToPdf, mergePdfs, type PageAction, type PdfImage } from './pdfcore';
 import { sniffImage } from './imagecore';
-import { decode, encode } from './browser-image';
+import { decode, encode, closeDrawable } from './browser-image';
 
 const pdf = (name: string, data: Uint8Array) => ({ name, type: 'application/pdf', data });
 
@@ -37,7 +37,7 @@ export const runImagesToPdf: RunFn = async (files, opts, progress) => {
     const keepPng = sniffImage(f.bytes) === 'png';
     const bmp = await decode(f.file ?? new Blob([f.bytes as BlobPart]), f.name);
     const blob = await encode(bmp, keepPng ? 'png' : 'jpeg', 0.92, maxW);
-    bmp.close();
+    closeDrawable(bmp);
     images.push({ name: f.name, kind: keepPng ? 'png' : 'jpg', bytes: new Uint8Array(await blob.arrayBuffer()) });
     progress(i + 1, files.length + 1);
   }
