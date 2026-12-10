@@ -1,0 +1,70 @@
+# Roadmap – Konverter
+
+Datei-Konverter für Bilder, PDF, Dokumente, Tabellen, Audio, Video, Archive und mehr. Läuft komplett im Browser (GitHub Pages, PWA): **Dateien werden nicht hochgeladen**.
+
+Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
+
+---
+
+## v0.1 – Grundgerüst & MVP (Issue #1)
+- [ ] Projekt-Setup: Vite + TypeScript, Vitest, Ordnerstruktur
+- [ ] Automatisches Deployment auf GitHub Pages per GitHub Actions
+- [ ] PWA: Manifest, Icons, Service Worker (offline)
+- [ ] Modulare Werkzeug-Architektur (jedes Werkzeug = eigenes Modul, wird erst bei Bedarf geladen)
+- [ ] Drag & Drop / Dateiauswahl für mehrere Dateien, Download einzeln oder als ZIP
+- [ ] Bilder: JPG ↔ PNG ↔ WebP, Größe ändern, Qualität einstellen (Metadaten wie GPS werden dabei entfernt)
+- [ ] PDF: mehrere PDFs zusammenfügen
+- [ ] PDF: Bilder → PDF
+- [ ] PDF: Seiten drehen / löschen / einzelne Seiten extrahieren
+- [ ] Unit-Tests für die Kernfunktionen
+- [ ] Dark Mode, Handy-taugliches Layout
+
+## v0.2 – Bilder komplett
+- [ ] Weitere Formate über magick-wasm: AVIF, GIF, BMP, TIFF, ICO, HEIC (iPhone)
+- [ ] SVG → PNG
+- [ ] Zuschneiden, drehen, spiegeln
+- [ ] Stapelverarbeitung mit gemeinsamen Einstellungen
+- [ ] Favicon-Generator (alle Größen + ICO)
+
+## v0.3 – PDF komplett
+- [ ] PDF → Bilder (pdf.js)
+- [ ] PDF → Text
+- [ ] OCR für gescannte PDFs und Bilder (tesseract.js, Deutsch/Englisch)
+- [ ] PDF teilen (nach Seitenbereichen)
+- [ ] Seiten sortieren per Drag & Drop mit Vorschau
+- [ ] PDF komprimieren (Bilder neu kodieren)
+- [ ] Wasserzeichen, Seitenzahlen
+
+## v0.4 – Tabellen & Daten
+- [ ] XLSX ↔ CSV ↔ JSON (SheetJS)
+- [ ] JSON ↔ YAML ↔ XML ↔ TOML
+- [ ] CSV-Trennzeichen/Zeichensatz umwandeln
+
+## v0.5 – Audio & Video (ffmpeg.wasm)
+- [ ] coi-serviceworker für Multithreading auf GitHub Pages
+- [ ] Audio: MP3, WAV, FLAC, OGG, M4A/AAC, Opus; schneiden; Lautstärke normalisieren
+- [ ] Tonspur aus Video extrahieren
+- [ ] Video: MP4, WebM, MOV, MKV, AVI; Auflösung ändern; komprimieren; schneiden
+- [ ] Video → GIF
+- [ ] Fortschrittsanzeige und Abbrechen
+
+## v0.6 – Dokumente
+- [ ] DOCX, ODT, Markdown, HTML, EPUB, Text untereinander (Pandoc als WebAssembly)
+- [ ] DOCX → PDF (vereinfacht im Browser)
+- [ ] Optional: originalgetreues Office → PDF über eigenen Homeserver-Dienst (z. B. Gotenberg)
+
+## v0.7 – Archive, 3D & Sonstiges
+- [ ] ZIP erstellen/entpacken, 7z/RAR/TAR entpacken (libarchive.js)
+- [ ] 3D: STL ↔ OBJ ↔ 3MF mit Vorschau
+- [ ] Schriften: TTF ↔ WOFF2
+- [ ] Base64 kodieren/dekodieren, Prüfsummen (SHA-256, MD5), Zeichensatz umwandeln
+
+## Später / Ideen
+- [ ] „Was kann ich mit dieser Datei machen?“ – automatische Vorschläge nach Dateityp
+- [ ] Verlauf der Einstellungen pro Werkzeug
+- [ ] Teilen-Ziel der PWA (Dateien vom Handy direkt an den Konverter senden)
+
+---
+
+## Änderungsprotokoll
+- 2026-12-10: Roadmap angelegt.
