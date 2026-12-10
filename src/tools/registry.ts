@@ -4,6 +4,8 @@ import { imageFormats } from './imagecore';
 export const CAT_IMG = 'Bilder';
 export const CAT_PDF = 'PDF';
 export const CAT_TEXT = 'Text & Texterkennung';
+export const CAT_PRIVACY = 'Datenschutz';
+export const CAT_DATA = 'Tabellen & Daten';
 
 const IMG_ACCEPT = 'image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.tif,.tiff,.psd,.jxl,.svg,.ico,.tga';
 
@@ -314,6 +316,96 @@ export const tools: ToolMeta[] = [
       },
     ],
     load: () => import('./run-pdf2').then((m) => m.runOcr),
+  },
+  {
+    id: 'metadaten',
+    label: 'Metadaten anzeigen & entfernen',
+    category: CAT_PRIVACY,
+    description: 'Zeigt, was in Fotos und PDFs versteckt ist (GPS-Position, Kamera, Aufnahmezeit, Autor, Software) – und entfernt es vor dem Weitergeben.',
+    accept: 'image/*,.heic,.heif,.pdf,application/pdf',
+    multiple: true,
+    options: [],
+    load: () => import('./run-privacy').then((m) => m.runStripMeta),
+  },
+  {
+    id: 'schwaerzen',
+    label: 'Bereiche schwärzen & verpixeln',
+    category: CAT_PRIVACY,
+    description: 'Ausweisnummer, Adresse, Kennzeichen oder Gesichter in Bildern unkenntlich machen – Bereich mit der Maus oder dem Finger markieren.',
+    accept: 'image/*',
+    multiple: false,
+    options: [],
+    load: () => Promise.reject(new Error('custom')),
+    custom: () => import('./redact-ui').then((m) => m.mount),
+  },
+  {
+    id: 'anonymisieren',
+    label: 'Text anonymisieren',
+    category: CAT_PRIVACY,
+    description: 'E-Mail-Adressen, Telefonnummern, IBAN, Kartennummern, IP-Adressen, Kennzeichen und Daten durch Platzhalter ersetzen – z. B. bevor man Texte in einen KI-Chat kopiert.',
+    accept: '',
+    multiple: false,
+    options: [],
+    load: () => Promise.reject(new Error('custom')),
+    custom: () => import('./anonymize-ui').then((m) => m.mount),
+  },
+  {
+    id: 'tabellen',
+    label: 'CSV ↔ Excel ↔ JSON',
+    category: CAT_DATA,
+    description: 'Tabellen umwandeln, Trennzeichen ändern (Komma ↔ Semikolon) und Umlaute für deutsches Excel richtig speichern.',
+    accept: '.csv,.tsv,.txt,.xlsx,.json,text/csv,application/json',
+    multiple: true,
+    options: [
+      {
+        key: 'target',
+        label: 'Zielformat',
+        type: 'select',
+        default: 'xlsx',
+        options: [
+          { value: 'xlsx', label: 'Excel (.xlsx)' },
+          { value: 'csv', label: 'CSV' },
+          { value: 'json', label: 'JSON' },
+        ],
+      },
+      {
+        key: 'inDelim',
+        label: 'Trennzeichen der CSV-Eingabe',
+        type: 'select',
+        default: 'auto',
+        options: [
+          { value: 'auto', label: 'automatisch erkennen' },
+          { value: ';', label: 'Semikolon ;' },
+          { value: ',', label: 'Komma ,' },
+          { value: '\t', label: 'Tabulator' },
+        ],
+      },
+      {
+        key: 'outDelim',
+        label: 'Trennzeichen der Ausgabe',
+        type: 'select',
+        default: ';',
+        options: [
+          { value: ';', label: 'Semikolon ; (deutsches Excel)' },
+          { value: ',', label: 'Komma , (international)' },
+          { value: 'tab', label: 'Tabulator (.tsv)' },
+        ],
+        showIf: (o) => o.target === 'csv',
+      },
+      {
+        key: 'encoding',
+        label: 'Zeichensatz',
+        type: 'select',
+        default: 'utf-8-bom',
+        options: [
+          { value: 'utf-8-bom', label: 'UTF-8 mit BOM (Excel erkennt Umlaute)' },
+          { value: 'utf-8', label: 'UTF-8 ohne BOM' },
+          { value: 'windows-1252', label: 'Windows-1252 (ältere Programme)' },
+        ],
+        showIf: (o) => o.target === 'csv',
+      },
+    ],
+    load: () => import('./run-privacy').then((m) => m.runTables),
   },
 ];
 

@@ -55,7 +55,7 @@ function renderHome() {
     h(
       'p',
       { class: 'hint center' },
-      'Demnächst: Tabellen & Daten (Excel, CSV, JSON), Audio, Video, Office-Dokumente, Archive. ',
+      'Demnächst: Audio, Video, Office-Dokumente, Archive. ',
       h('a', { href: 'https://github.com/paulflacko/konverter/blob/main/ROADMAP.md' }, 'Zur Roadmap'),
     ),
   );
@@ -101,6 +101,15 @@ function optionField(o: OptionDef, opts: Opts, onChange: () => void): HTMLElemen
 
 function renderTool(tool: ToolMeta) {
   document.title = `${tool.label} – Konverter`;
+  if (tool.custom) {
+    const root = h('div', {});
+    app.replaceChildren(h('a', { href: '#/', class: 'back' }, '← Alle Werkzeuge'), root);
+    tool
+      .custom()
+      .then((mount) => mount(root))
+      .catch(() => root.replaceChildren(h('p', { class: 'error' }, 'Das Werkzeug konnte nicht geladen werden. Bitte Seite neu laden.')));
+    return;
+  }
   const files: File[] = [];
   const opts: Opts = Object.fromEntries(tool.options.map((o) => [o.key, o.default]));
   let results: OutFile[] = [];
@@ -164,7 +173,7 @@ function renderTool(tool: ToolMeta) {
     const items = results.map((r) => {
       const b = h('button', { type: 'button', class: 'primary mini-dl' }, 'Herunterladen');
       b.addEventListener('click', () => download(r.name, r.data, r.type));
-      return h('li', {}, h('span', { class: 'fname' }, r.name), h('span', { class: 'fsize' }, formatBytes(sizeOf(r.data))), b);
+      return h('li', {}, h('span', { class: 'fname' }, r.name, r.note ? h('small', { class: 'note' }, r.note) : ''), h('span', { class: 'fsize' }, formatBytes(sizeOf(r.data))), b);
     });
     const parts: HTMLElement[] = [h('h2', {}, 'Ergebnis'), h('ul', { class: 'files' }, ...items)];
     if (results.length > 1) {

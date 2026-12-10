@@ -18,3 +18,13 @@ button.mini { padding: 3px 9px; font-size: 0.85rem; }
 button.mini-dl { padding: 5px 10px; font-size: 0.85rem; }
 progress { width: 100%; margin-top: 12px; }
 .results h2 { margin-top: 18px; }
+
+/* v0.4 */
+.fname .note { display: block; color: var(--muted); font-size: .85em; margin-top: .2rem; white-space: normal; }
+.redact-stage { margin-top: 1rem; }
+.redact-canvas { display: block; max-width: 100%; height: auto; touch-action: none; cursor: crosshair; border-radius: 8px; border: 1px solid var(--border); }
+.redact-tools { margin-top: .75rem; }
+.drop.compact { padding: .75rem; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .6rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: inherit; resize: vertical; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .3rem .8rem; margin: .75rem 0; }
+.error { color: #c62828; }
