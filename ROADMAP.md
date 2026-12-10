@@ -6,18 +6,18 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 
 ---
 
-## v0.1 – Grundgerüst & MVP (Issue #1)
-- [ ] Projekt-Setup: Vite + TypeScript, Vitest, Ordnerstruktur
-- [ ] Automatisches Deployment auf GitHub Pages per GitHub Actions
-- [ ] PWA: Manifest, Icons, Service Worker (offline)
-- [ ] Modulare Werkzeug-Architektur (jedes Werkzeug = eigenes Modul, wird erst bei Bedarf geladen)
-- [ ] Drag & Drop / Dateiauswahl für mehrere Dateien, Download einzeln oder als ZIP
-- [ ] Bilder: JPG ↔ PNG ↔ WebP, Größe ändern, Qualität einstellen (Metadaten wie GPS werden dabei entfernt)
-- [ ] PDF: mehrere PDFs zusammenfügen
-- [ ] PDF: Bilder → PDF
-- [ ] PDF: Seiten drehen / löschen / einzelne Seiten extrahieren
-- [ ] Unit-Tests für die Kernfunktionen
-- [ ] Dark Mode, Handy-taugliches Layout
+## v0.1 – Grundgerüst & MVP (Issue #1) ✅
+- [x] Projekt-Setup: Vite + TypeScript, Vitest, Ordnerstruktur
+- [x] Automatisches Deployment auf GitHub Pages per GitHub Actions
+- [x] PWA: Manifest, Icons, Service Worker (offline)
+- [x] Modulare Werkzeug-Architektur (jedes Werkzeug = eigenes Modul, wird erst bei Bedarf geladen)
+- [x] Drag & Drop / Dateiauswahl für mehrere Dateien, Download einzeln oder als ZIP
+- [x] Bilder: JPG ↔ PNG ↔ WebP, Größe ändern, Qualität einstellen, Handyfotos automatisch richtig gedreht (Metadaten wie GPS werden entfernt)
+- [x] PDF: mehrere PDFs zusammenfügen
+- [x] PDF: Bilder → PDF
+- [x] PDF: Seiten drehen / löschen / einzelne Seiten extrahieren
+- [x] Unit-Tests für die Kernfunktionen
+- [x] Dark Mode, Handy-taugliches Layout
 
 ## v0.2 – Bilder komplett
 - [ ] Weitere Formate über magick-wasm: AVIF, GIF, BMP, TIFF, ICO, HEIC (iPhone)
@@ -60,6 +60,8 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 - [ ] Base64 kodieren/dekodieren, Prüfsummen (SHA-256, MD5), Zeichensatz umwandeln
 
 ## Später / Ideen
+- [ ] Linting/Formatierung (ESLint, Prettier)
+- [ ] Ende-zu-Ende-Tests im Browser (Playwright) in der CI
 - [ ] „Was kann ich mit dieser Datei machen?“ – automatische Vorschläge nach Dateityp
 - [ ] Verlauf der Einstellungen pro Werkzeug
 - [ ] Teilen-Ziel der PWA (Dateien vom Handy direkt an den Konverter senden)
@@ -68,3 +70,4 @@ Legende: `[x]` erledigt · `[ ]` offen · 🚧 in Arbeit
 
 ## Änderungsprotokoll
 - 2026-12-10: Roadmap angelegt.
+- 2026-12-10: v0.1 umgesetzt (PR zu Issue #1): Werkzeug-Registry mit Lazy Loading, Bilder umwandeln, Bilder → PDF, PDFs zusammenfügen, PDF-Seiten bearbeiten, ZIP-Download, PWA, 10 Tests.
